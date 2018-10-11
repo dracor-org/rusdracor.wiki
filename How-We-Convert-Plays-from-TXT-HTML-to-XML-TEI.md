@@ -3,6 +3,8 @@ We take a play from one of our sources and convert it to TEI. For example: http:
 
 Overview over our corpus: https://dracor.org/rus
 
+We try to use parsing libraries like *Beautiful Soup*, but since almost none of the source documents are well-formed, it can't get us all the way. Regular expressions or manual work help where parsing isn't applicable.
+
 # Sources
 Our sources are:
 * Wikisource (ru.wikisource.org)
@@ -15,4 +17,39 @@ Plays we convert have to be **in modern orthography** and have to provide inform
 ```xml
 <bibl type="originalSource">
   <title>…</title>
+```
+
+# Header
+You can take the ```<teiHeader>``` from one of the other files and adjust it.
+
+# Plays in Verse, Plays in Prose, Mixed Plays
+The main difference between the running text of plays is them being in verse or prose. For the first, use ```<l>…</l>``` for verse lines, for the latter, use ```<p>…</p>```.
+
+# Enjambements
+Some verses are distributed over several lines (enjambements). If (only if) the source holds implicit information about such enjambements, make sure they also go into the TEI version (using the attribute ```part="{I,M,F}"```, i.e., indicate the **i**nitial, **m**iddle or **f**inal position of a verse), example:
+
+```xml
+<sp who="#vorotynskij">
+  <speaker>Воротынский</speaker>
+  <l>А слушай, князь, ведь мы б имели право</l>
+  <l part="I">Наследовать Феодору.</l>
+</sp>
+<sp who="#shujskij">
+  <speaker>Шуйский</speaker>
+  <l part="F">Да, боле,</l>
+  <l part="I">Чем Годунов.</l>
+</sp>
+<sp who="#vorotynskij">
+  <speaker>Воротынский</speaker>
+  <l part="M">Ведь в самом деле!</l>
+</sp>
+<sp who="#shujskij">
+  <speaker>Шуйский</speaker>
+  <l part="F">Что ж?</l>
+  <l>Когда Борис хитрить не перестанет,</l>
+  <l>Давай народ искусно волновать;</l>
+  <l>Пускай они оставят Годунова,</l>
+  <l>Своих князей у них довольно; пусть</l>
+  <l>Себе в цари любого изберут.</l>
+</sp>
 ```
