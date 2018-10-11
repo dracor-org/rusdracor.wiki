@@ -53,3 +53,12 @@ Some verses are distributed over several lines (enjambements). If (only if) the 
   <l>Себе в цари любого изберут.</l>
 </sp>
 ```
+# Speakers and IDs
+Names of speakers are wrapped by the ```<speaker>``` element. The ID of the speaker is a **lower-case transliteration** of the speaker name, it goes into the ```who``` attribute of ```<sp>``` (sp = speech), example:
+```xml
+<sp who="#shujskij">
+  <speaker>Шуйский</speaker>
+  […]
+</sp>
+```
+If there are spaces in a name or group, use the underscore "_".
