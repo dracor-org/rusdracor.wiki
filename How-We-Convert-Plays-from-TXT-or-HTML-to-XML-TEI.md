@@ -5,6 +5,8 @@ Overview over our corpus: https://dracor.org/rus
 
 We try to use parsing libraries like *Beautiful Soup*, but since almost none of the source documents are well-formed, it can't get us all the way. Regular expressions or manual work help where parsing isn't applicable.
 
+The general TEI guidelines can be found [here](http://www.tei-c.org/guidelines/).
+
 # Sources
 Our sources are:
 * Wikisource (ru.wikisource.org)
@@ -20,13 +22,13 @@ Plays we convert have to be **in modern orthography** and have to provide inform
 ```
 
 # Header
-You can take the ```<teiHeader>``` from one of the other files and adjust it.
+You can take the ```<teiHeader>``` from one of the other files (e.g., [this one](https://github.com/dracor-org/rusdracor/blob/master/tei/ostrovsky-les.xml)) and adjust it. Just add title and author, don't bother about the rest, this will be done by our philologist task-force. You can also delete the ```<particDesc>``` part as this will be filled with character names in order of appearance when all the other work is finished.
 
 # Plays in Verse, Plays in Prose, Mixed Plays
 The main difference between the running text of plays is them being in verse or prose. For the first, use ```<l>…</l>``` for verse lines, for the latter, use ```<p>…</p>```.
 
-# Enjambements
-Some verses are distributed over several lines (enjambements). If (only if) the source holds implicit information about such enjambements, make sure they also go into the TEI version (using the attribute ```part="{I,M,F}"```, i.e., indicate the **i**nitial, **m**iddle or **f**inal position of a verse), example:
+# Verses Distributed over Several Lines
+Some verses are distributed over several lines. If (only if) the source holds implicit information about such multi-line verses, make sure they also go into the TEI version (using the attribute ```part="{I,M,F}"```, i.e., indicate the **i**nitial, **m**iddle or **f**inal position of a verse), example:
 
 ```xml
 <sp who="#vorotynskij">
@@ -62,3 +64,9 @@ Names of speakers are wrapped by the ```<speaker>``` element. The ID of the spea
 </sp>
 ```
 If there are spaces in a name or group, use the underscore "_".
+
+# Building the ```<particDesc>```
+The ```<particDesc>``` (= participation description) is contained in the ```<teiHeader>```. It should be empty before you start to work on a file. After you have finished all the encoding, you can build the ```<particDesc>```, which is a list of characters *in order of appearance*. You can add gender info like in the other files, but this will be cross-checked by the philologists in our team, so don't bother too much.
+
+# Footnotes, etc.
+If a source file contains footnotes, put them in the ```<note place="foot">``` element at the position where they occur.
