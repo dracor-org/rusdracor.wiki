@@ -22,7 +22,7 @@ Plays we convert have to be **in modern orthography** and have to provide inform
 ```
 
 # Header
-You can take the ```<teiHeader>``` from one of the other files (e.g., [this one](https://github.com/dracor-org/rusdracor/blob/master/tei/ostrovsky-les.xml)) and adjust it. Just add title and author, don't bother about the rest, this will be done by our philologist task-force. You can also delete the ```<particDesc>``` part as this will be filled with character names in order of appearance when all the other work is finished.
+You can take the ```<teiHeader>``` from one of the other files (e.g., [this one](https://github.com/dracor-org/rusdracor/blob/master/tei/ostrovsky-les.xml)) and adjust it. Just add title, subtitle and author, don't bother about the rest, this will be done by our philologist task-force. You can also delete the ```<particDesc>``` part as this will be filled with character names in order of appearance when all the other work is finished.
 
 # Plays in Verse, Plays in Prose, Mixed Plays
 The main difference between the running text of plays is them being in verse or prose. For the first, use ```<l>…</l>``` for verse lines, for the latter, use ```<p>…</p>```.
@@ -64,6 +64,33 @@ Names of speakers are wrapped by the ```<speaker>``` element. The ID of the spea
 </sp>
 ```
 If there are spaces in a name or group, use the underscore "_".
+
+# Stage Directions
+If a stage direction occurs right after the speaker name and before the first words they speak, they stand alone:
+
+```xml
+<sp who="#korion">
+  <speaker>Корион</speaker>
+  <stage>(сидя)</stage>
+  <l>С тех пор как я к тому все мысли обращаю,</l>
+  <l>В лютейшей горести отраду ощущаю.</l>
+  […]
+</sp>
+```
+
+As a **general rule**: Always wrap stage directions in ```<stage>…</stage>``` **where they are**. If they are on separate lines in the source file, put them outside of the speech text:
+
+```xml
+<l>Письмо, которое забыл отдать я вам.</l>
+<stage>(В сторону.)</stage>
+<l>Однако он теперь писать изволит сам.</l>
+```
+
+If they are located within a paragraph or a verse line, keep them within (and keep the brackets if the source has them):
+
+```xml
+<p>Садись, батюшка, за стол-то... <stage>(Дочери.)</stage> Поди там, вынимай из печи-то, что есетко...</p>
+```
 
 # Building the ```<particDesc>```
 The ```<particDesc>``` (= participation description) is contained in the ```<teiHeader>```. It should be empty before you start to work on a file. After you have finished all the encoding, you can build the ```<particDesc>```, which is a list of characters *in order of appearance*. You can add gender info like in the other files, but this will be cross-checked by the philologists in our team, so don't bother too much.
