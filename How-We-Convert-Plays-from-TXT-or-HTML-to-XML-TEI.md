@@ -91,7 +91,14 @@ If they are located within a paragraph or a verse line, keep them within (and ke
 ```xml
 <p>Садись, батюшка, за стол-то... <stage>(Дочери.)</stage> Поди там, вынимай из печи-то, что есетко...</p>
 ```
+# Page Breaks ```<pb>```
+If like in rvb.ru you have information on page breaks, convert them, too, and keep the page numbers:
 
+```xml
+<l>Теперь стал весь не тот: печален и уныл;</l>
+<pb n="5"/>
+<l>Жестокая тоска его тревожить стала;</l>
+```
 # Building the ```<particDesc>```
 The ```<particDesc>``` (= participation description) is contained in the ```<teiHeader>```. It should be empty before you start to work on a file. After you have finished all the encoding, you can build the ```<particDesc>```, which is a list of characters *in order of appearance*. You can add gender info like in the other files, but this will be cross-checked by the philologists in our team, so don't bother too much.
 
