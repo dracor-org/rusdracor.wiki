@@ -103,4 +103,17 @@ If like in rvb.ru you have information on page breaks, convert them, too, and ke
 The ```<particDesc>``` (= participation description) is contained in the ```<teiHeader>```. It should be empty before you start to work on a file. After you have finished all the encoding, you can build the ```<particDesc>```, which is a list of characters *in order of appearance*. You can add gender info like in the other files, but this will be cross-checked by the philologists in our team, so don't bother too much.
 
 # Footnotes, etc.
-If a source file contains footnotes, put them in the ```<note place="foot">``` element at the position where they occur.
+If a source file contains footnotes, put them in the ```<note place="foot">``` element at the position where they occur, here's an example:
+
+**Лафлер** *(показавшись в ближних дверях).* Il ne faut pas s'y frotter. {Не нужно здесь толочься *(фр.)*.} *(Прячется.)*
+
+… will be transformed to …
+
+```xml
+<sp who="lafler">
+  <speaker>Лафлер</speaker>
+  <stage>(показавшись в ближних дверях).</stage>
+  <p>Il ne faut pas s'y frotter.<note place="foot">Не нужно здесь толочься (фр.).</note></p>
+  <stage>(Прячется.)</stage>
+</sp>
+```
