@@ -117,3 +117,6 @@ If a source file contains footnotes, put them in the ```<note place="foot">``` e
   <stage>(Прячется.)</stage>
 </sp>
 ```
+# Tools
+* https://codebeautify.org/xmlvalidator
+* (to-do:) which romanisation algorithm do we use to romanise 1.) file names, 2.) character IDs?
