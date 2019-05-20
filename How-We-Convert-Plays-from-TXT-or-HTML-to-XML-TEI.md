@@ -91,8 +91,8 @@ If they are located within a paragraph or a verse line, keep them within (and ke
 ```xml
 <p>Садись, батюшка, за стол-то... <stage>(Дочери.)</stage> Поди там, вынимай из печи-то, что есетко...</p>
 ```
-# Page Breaks ```<pb>```
-If like in rvb.ru you have information on page breaks, convert them, too, and keep the page numbers:
+# Page beginning ```<pb>```
+If like in rvb.ru you have information on page beginning, convert them, too, and keep the page numbers:
 
 ```xml
 <l>Теперь стал весь не тот: печален и уныл;</l>
